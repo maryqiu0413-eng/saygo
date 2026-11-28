@@ -67,3 +67,8 @@ container port 3000 through the platform's ingress.
 Start with test accounts. Verify that a sign-in email arrives, its link opens
 on the deployed hostname, and a single-use child practice link works on a
 second device.
+
+If your build network uses a private CA, pass its trusted CA bundle as a
+BuildKit secret with `--secret id=build_ca,src=/path/to/ca-bundle.pem`.
+The bundle is used during dependency installation and is never copied into
+the image.
