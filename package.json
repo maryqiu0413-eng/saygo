@@ -1,0 +1,41 @@
+{
+  "name": "saygo",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "concurrently -k 'npm:dev:api' 'npm:dev:web'",
+    "dev:api": "node --env-file=.env --import tsx apps/api/server.ts",
+    "dev:web": "next dev apps/web --hostname 0.0.0.0",
+    "build": "next build apps/web",
+    "check": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p apps/web/tsconfig.json",
+    "test": "node --env-file=.env --import tsx --test apps/api/foundation.test.ts",
+    "db:generate": "prisma generate --schema packages/db/schema.prisma",
+    "db:deploy": "prisma migrate deploy --schema packages/db/schema.prisma",
+    "start": "concurrently -k \"npm:start:api\" \"npm:start:web\"",
+    "start:api": "node --import tsx apps/api/server.ts",
+    "start:web": "next start apps/web --hostname 0.0.0.0"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.0.2",
+    "@prisma/client": "^6.19.0",
+    "fastify": "^5.6.0",
+    "next": "^16.1.0",
+    "nodemailer": "^8.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/nodemailer": "^7.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "concurrently": "^9.2.0",
+    "prisma": "^6.19.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}

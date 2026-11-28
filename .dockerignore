@@ -1,0 +1,13 @@
+**
+!Dockerfile
+!package.json
+!package-lock.json
+!tsconfig.json
+!apps/
+!apps/**
+!packages/
+!packages/**
+**/node_modules
+**/.next
+**/.env*
+**/*.tsbuildinfo

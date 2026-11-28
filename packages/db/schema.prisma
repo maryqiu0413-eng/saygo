@@ -1,0 +1,73 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ConsentKind {
+  VOICE_PROCESSING
+  RECORDING_RETENTION
+}
+
+enum AccessKind {
+  PARENT_LINK
+  CHILD_LINK
+  PARENT_SESSION
+  CHILD_SESSION
+}
+
+model User {
+  id       String         @id @default(uuid())
+  email    String         @unique
+  children GuardianLink[]
+  consents ConsentEvent[]
+  access   AccessToken[]
+}
+
+model ChildProfile {
+  id          String         @id @default(uuid())
+  displayName String
+  guardians   GuardianLink[]
+  consents    ConsentEvent[]
+  access      AccessToken[]
+}
+
+model GuardianLink {
+  parentId String
+  childId  String
+  parent   User         @relation(fields: [parentId], references: [id], onDelete: Cascade)
+  child    ChildProfile @relation(fields: [childId], references: [id], onDelete: Cascade)
+
+  @@id([parentId, childId])
+}
+
+model ConsentEvent {
+  id        BigInt       @id @default(autoincrement())
+  childId   String
+  parentId  String?
+  kind      ConsentKind
+  granted   Boolean
+  version   String
+  createdAt DateTime     @default(now())
+  child     ChildProfile @relation(fields: [childId], references: [id], onDelete: Cascade)
+  parent    User?        @relation(fields: [parentId], references: [id], onDelete: SetNull)
+
+  @@index([childId, kind, id])
+}
+
+model AccessToken {
+  digest    String        @id
+  kind      AccessKind
+  email     String?
+  parentId  String?
+  childId   String?
+  expiresAt DateTime
+  usedAt    DateTime?
+  parent    User?         @relation(fields: [parentId], references: [id], onDelete: Cascade)
+  child     ChildProfile? @relation(fields: [childId], references: [id], onDelete: Cascade)
+
+  @@index([expiresAt])
+}

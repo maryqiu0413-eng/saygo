@@ -1,0 +1,10 @@
+node_modules/
+.next/
+.env
+*.tsbuildinfo
+work/
+next-env.d.ts
+/attachments/
+/library-files/
+/scratch/
+/shared/
